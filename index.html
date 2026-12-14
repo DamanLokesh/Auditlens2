@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuditLens | Financial Risk Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-icon">A</span><span>audit<span class="brand-soft">lens</span><small>RISK INTELLIGENCE</small></span></a>
+    <p class="nav-heading">WORKSPACE</p>
+    <button class="nav-link active" data-page="overview"><span>▦</span> Overview</button>
+    <button class="nav-link" data-page="clients"><span>▤</span> Client portfolio</button>
+    <button class="nav-link" data-page="data"><span>⇧</span> Financial data</button>
+    <button class="nav-link" data-page="benchmark"><span>⌁</span> Benchmarking</button>
+    <button class="nav-link" data-page="reports"><span>▧</span> Reports</button>
+    <div class="sidebar-bottom">
+      <div class="help-card"><span>✦</span><b>Audit workspace</b><p>Review financial signals and organise your audit planning workflow.</p></div>
+      <div class="user"><div class="avatar">AL</div><div><b>AuditLens Team</b><small>Project workspace</small></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div class="crumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
+      <div class="top-right"><span class="online-dot"></span><span>Demo workspace</span><button id="themeBtn" class="theme-btn" title="Toggle dark mode">◐</button><div class="avatar">AL</div></div>
+    </header>
+
+    <section class="page active" id="overview">
+      <div class="welcome">
+        <div><p class="eyebrow">AUDIT RISK WORKSPACE</p><h1>See the signals<span>.</span></h1><p class="muted">A clearer view of client financial risk and audit planning.</p></div>
+        <button class="btn primary" data-open="data">＋ Upload financial data</button>
+      </div>
+      <div class="stats">
+        <article class="stat"><div class="stat-label">Total clients <i class="blue-icon">▤</i></div><strong id="totalClients">12</strong><small>Companies in portfolio</small></article>
+        <article class="stat"><div class="stat-label">Assessed clients <i class="purple-icon">⌁</i></div><strong id="assessed">9</strong><small>Screening completed</small></article>
+        <article class="stat"><div class="stat-label">High risk <i class="red-icon">↗</i></div><strong id="highRisk">2</strong><small>Require closer review</small></article>
+        <article class="stat"><div class="stat-label">Medium risk <i class="amber-icon">◷</i></div><strong id="mediumRisk">4</strong><small>Monitor key indicators</small></article>
+      </div>
+      <div class="two-col">
+        <article class="panel">
+          <div class="panel-head"><div><h2>Portfolio risk distribution</h2><p>Illustrative demo data</p></div><span class="tag">OVERVIEW</span></div>
+          <div class="donut-wrap"><canvas id="riskChart"></canvas><div class="donut-label"><b>9</b><small>assessed</small></div></div>
+          <div class="legend"><span><i class="low"></i>Low <b>3</b></span><span><i class="medium"></i>Medium <b>4</b></span><span><i class="high"></i>High <b>2</b></span></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h2>Quick actions</h2><p>Jump into your workflow</p></div></div>
+          <button class="quick-action" data-open="data"><i class="qa-blue">⇧</i><span><b>Upload financial data</b><small>Choose a CSV file</small></span><strong>→</strong></button>
+          <button class="quick-action" data-open="clients"><i class="qa-purple">＋</i><span><b>Manage clients</b><small>View your company portfolio</small></span><strong>→</strong></button>
+          <button class="quick-action" data-open="reports"><i class="qa-amber">▧</i><span><b>View reports</b><small>Review audit summaries</small></span><strong>→</strong></button>
+          <div class="info-note">ⓘ <span>This is a frontend demonstration. The figures shown are sample data, not real client assessments.</span></div>
+        </article>
+      </div>
+      <article class="panel table-panel">
+        <div class="panel-head"><div><h2>Recent clients</h2><p>Example companies in the demo portfolio</p></div><button class="link-btn" data-open="clients">View portfolio →</button></div>
+        <div class="table-scroll"><table><thead><tr><th>COMPANY</th><th>SECTOR</th><th>RISK SCORE</th><th>RISK LEVEL</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+      </article>
+    </section>
+
+    <section class="page" id="clients">
+      <div class="page-title"><div><p class="eyebrow">CLIENT MANAGEMENT</p><h1>Client portfolio<span>.</span></h1><p class="muted">Explore example company profiles and screening status.</p></div><button class="btn primary" id="addClientBtn">＋ Add client</button></div>
+      <article class="panel table-panel">
+        <div class="panel-head"><div><h2>All clients</h2><p>Demo portfolio data</p></div><input class="search" id="search" placeholder="Search clients..."></div>
+        <div class="table-scroll"><table><thead><tr><th>COMPANY</th><th>SECTOR</th><th>RISK SCORE</th><th>RISK LEVEL</th><th>DETAILS</th></tr></thead><tbody id="clientRows"></tbody></table></div>
+      </article>
+    </section>
+
+    <section class="page" id="data">
+      <div class="page-title"><div><p class="eyebrow">MODULE 01 · DATA MANAGEMENT</p><h1>Financial data<span>.</span></h1><p class="muted">Select a financial dataset to preview the upload experience.</p></div></div>
+      <div class="two-col upload-grid">
+        <article class="panel">
+          <div class="panel-head"><div><h2>Upload financial statements</h2><p>CSV file selection demo</p></div><i class="blue-icon big-icon">⇧</i></div>
+          <label class="drop-area" id="dropArea"><input type="file" id="fileInput" accept=".csv" hidden><span class="upload-circle">↑</span><b>Drop your CSV file here</b><span>or <u>browse files</u></span><small>CSV format · Maximum 5 MB</small></label>
+          <div id="fileName" class="file-name"></div>
+          <button class="btn primary wide" id="previewBtn" disabled>Preview selected file →</button>
+          <p class="small-note">This frontend only selects and previews the file. It does not save data to a database.</p>
+        </article>
+        <article class="panel">
+          <h2>Required data fields</h2><p class="muted">Prepare your CSV with suitable financial information.</p>
+          <div class="field-chips"><code>company_name</code><code>sector</code><code>financial_year</code><code>revenue</code><code>net_income</code><code>total_assets</code><code>total_liabilities</code><code>current_assets</code><code>current_liabilities</code><code>operating_cash_flow</code></div>
+          <div class="info-note">ⓘ <span>Later, your Python backend will validate these columns, clean the data and store it.</span></div>
+        </article>
+      </div>
+      <article class="panel"><h2>Data workflow</h2><div class="steps"><div><i>01</i><b>Upload</b><small>Select a CSV file</small></div><div><i>02</i><b>Validate</b><small>Check fields and values</small></div><div><i>03</i><b>Process</b><small>Calculate financial ratios</small></div><div><i>04</i><b>Assess</b><small>Generate risk indicators</small></div></div></article>
+    </section>
+
+    <section class="page" id="benchmark">
+      <div class="page-title"><div><p class="eyebrow">FINANCIAL COMPARISON</p><h1>Benchmarking<span>.</span></h1><p class="muted">An example comparison view for future sector-level analysis.</p></div></div>
+      <article class="panel"><div class="panel-head"><div><h2>Illustrative risk score comparison</h2><p>Sample values for interface demonstration only</p></div><span class="tag">DEMO DATA</span></div><div class="bar-chart"><canvas id="benchmarkChart"></canvas></div><div class="info-note">ⓘ <span>Real benchmarking needs reliable peer-company data for comparable sectors and financial years.</span></div></article>
+    </section>
+
+    <section class="page" id="reports">
+      <div class="page-title"><div><p class="eyebrow">AUDIT DOCUMENTATION</p><h1>Reports<span>.</span></h1><p class="muted">Preview the report library layout.</p></div></div>
+      <article class="panel"><div class="panel-head"><div><h2>Report library</h2><p>Example report entries</p></div></div><div class="table-scroll"><table><thead><tr><th>COMPANY</th><th>REPORT TYPE</th><th>STATUS</th><th>DATE</th><th></th></tr></thead><tbody id="reportRows"></tbody></table></div><div class="info-note">ⓘ <span>PDF generation and real report downloads will be added through the Python backend.</span></div></article>
+    </section>
+    <footer>© 2026 AuditLens <span>Frontend concept · Demo content only</span></footer>
+  </main>
+
+  <div class="modal-bg" id="clientModal"><div class="modal"><button class="close" id="closeModal">×</button><p class="eyebrow">CLIENT PROFILE</p><h2>Add a demo client</h2><p class="muted">This adds a row to the page only. It will not be saved after refresh.</p><form id="clientForm"><label>Company name<input name="name" required placeholder="Example Ltd"></label><label>Sector<input name="sector" required placeholder="Technology"></label><button class="btn primary wide">Add to demo portfolio</button></form></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
